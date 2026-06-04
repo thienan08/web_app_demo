@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTE DORM | Quản lý Khu Xưởng Thông minh</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="img/MainLogo7.png" alt="UTE Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">UTE</span>
+                        <span class="logo-sub">DORM</span>
+                   </div>
+                </div>
+                <button class="collapse-toggle" id="collapseToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button> 
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="page1.html" class="nav-item">
+                    <i class="fas fa-database"></i>
+                    <span>Dữ Liệu</span>
+                </a>
+                <a href="page2.html" class="nav-item">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Vân Tay</span>
+                </a>
+            </nav>
+            
+            <!-- Contact Info -->
+            <div class="sidebar-contact">
+                <div class="contact-header">
+                    <i class="fas fa-address-card"></i>
+                    <span>Liên Hệ Hỗ Trợ</span>
+                </div>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@utedorm.vn</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>0123-456-789</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>UTE, TP.HCM</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Quản lý</div>
+                        <div class="user-status">
+                            <span class="status-dot"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="header-title">QUẢN LÝ Khu Xưởng</h1>
+                    <p class="header-subtitle">Hệ thống giám sát & điều khiển thông minh</p>
+                </div>
+                <div class="header-right">
+                    <div class="datetime">
+                        <div class="time" id="time">00:00:00</div>
+                        <div class="date" id="currentDateDisplay">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total">0</div>
+                            <div class="stat-label">Khu Xưởng A</div>
+                            <div class="stat-footer">
+                                <span class="stat-info">Người đang ở</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total_2">0</div>
+                            <div class="stat-label">Khu Xưởng B</div>
+                            <div class="stat-footer">
+                                <span class="stat-info">Người đang ở</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="nhietdo">--</div>
+                            <div class="stat-label">ID Vừa Rời (Khu A)</div>
+                            <div class="stat-footer">
+                                <span class="stat-info" id="doam">Chờ dữ liệu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="nhietdo_2">--</div>
+                            <div class="stat-label">ID Vừa Rời (Khu B)</div>
+                            <div class="stat-footer">
+                                <span class="stat-info" id="doam_2">Chờ dữ liệu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Cards -->
+                <div class="control-grid">
+                    <!-- Khu Trọ 1 -->
+                    <div class="control-card">
+                        <div class="control-header">
+                            <div class="control-title">
+                                <i class="fas fa-home"></i>
+                                <span>Khu Xưởng A</span>
+                            </div>
+                            <div class="status-badge online">
+                                <span class="pulse"></span>
+                                Online
+                            </div>
+                        </div>
+
+                        <!-- Devices Section -->
+                        <div class="devices-section">
+                            <div class="section-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Hệ Thống Đèn</span>
+                            </div>
+                            <div class="devices-grid-enhanced">
+                                <div class="device-card">
+                                    <div class="device-card-header">
+                                        <div class="device-card-icon" id="lamp1-icon">
+                                            <i class="fas fa-lightbulb lamp-icon"></i>
+                                        </div>
+                                        <div class="device-card-status" id="device1-status">TẮT</div>
+                                    </div>
+                                    <div class="device-card-body">
+                                        <h4>Đèn Tầng 1</h4>
+                                        <button class="device-toggle-btn" id="btn1">
+                                            <i class="fas fa-power-off"></i>
+                                            <span>Bật/Tắt</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="device-card">
+                                    <div class="device-card-header">
+                                        <div class="device-card-icon" id="lamp2-icon">
+                                            <i class="fas fa-lightbulb lamp-icon"></i>
+                                        </div>
+                                        <div class="device-card-status" id="device2-status">TẮT</div>
+                                    </div>
+                                    <div class="device-card-body">
+                                        <h4>Đèn Tầng 2</h4>
+                                        <button class="device-toggle-btn" id="btn3">
+                                            <i class="fas fa-power-off"></i>
+                                            <span>Bật/Tắt</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Door Section -->
+                        <div class="devices-section">
+                            <div class="section-label">
+                                <i class="fas fa-door-closed"></i>
+                                <span>Hệ Thống Cửa</span>
+                            </div>
+                            <div class="door-card">
+                                <div class="door-card-visual" id="door1-visual">
+                                    <i class="fas fa-lock door-icon" id="door1-icon"></i>
+                                </div>
+                                <div class="door-card-info">
+                                    <div class="door-card-title">
+                                        <i class="fas fa-door-closed"></i>
+                                        <span>Cửa Chính</span>
+                                    </div>
+                                    <div class="door-card-status" id="door1-status">
+                                        <i class="fas fa-lock"></i>
+                                        <span>Đã Khóa</span>
+                                    </div>
+                                    <button class="door-unlock-btn" id="btn_CUA_1_ON">
+                                        <i class="fas fa-lock-open"></i>
+                                        <span>Mở Cửa</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khu Trọ 2 -->
+                    <div class="control-card">
+                        <div class="control-header">
+                            <div class="control-title">
+                                <i class="fas fa-home"></i>
+                                <span>Khu Xưởng B</span>
+                            </div>
+                            <div class="status-badge online">
+                                <span class="pulse"></span>
+                                Online
+                            </div>
+                        </div>
+
+                        <!-- Devices Section -->
+                        <div class="devices-section">
+                            <div class="section-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Hệ Thống Đèn</span>
+                            </div>
+                            <div class="devices-grid-enhanced">
+                                <div class="device-card">
+                                    <div class="device-card-header">
+                                        <div class="device-card-icon" id="lamp3-icon">
+                                            <i class="fas fa-lightbulb lamp-icon"></i>
+                                        </div>
+                                        <div class="device-card-status" id="device3-status">TẮT</div>
+                                    </div>
+                                    <div class="device-card-body">
+                                        <h4>Đèn Tầng 1</h4>
+                                        <button class="device-toggle-btn" id="btn5">
+                                            <i class="fas fa-power-off"></i>
+                                            <span>Bật/Tắt</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="device-card">
+                                    <div class="device-card-header">
+                                        <div class="device-card-icon" id="lamp4-icon">
+                                            <i class="fas fa-lightbulb lamp-icon"></i>
+                                        </div>
+                                        <div class="device-card-status" id="device4-status">TẮT</div>
+                                    </div>
+                                    <div class="device-card-body">
+                                        <h4>Đèn Tầng 2</h4>
+                                        <button class="device-toggle-btn" id="btn7">
+                                            <i class="fas fa-power-off"></i>
+                                            <span>Bật/Tắt</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Door Section -->
+                        <div class="devices-section">
+                            <div class="section-label">
+                                <i class="fas fa-door-closed"></i>
+                                <span>Hệ Thống Cửa</span>
+                            </div>
+                            <div class="door-card">
+                                <div class="door-card-visual" id="door2-visual">
+                                    <i class="fas fa-lock door-icon" id="door2-icon"></i>
+                                </div>
+                                <div class="door-card-info">
+                                    <div class="door-card-title">
+                                        <i class="fas fa-door-closed"></i>
+                                        <span>Cửa Chính</span>
+                                    </div>
+                                    <div class="door-card-status" id="door2-status">
+                                        <i class="fas fa-lock"></i>
+                                        <span>Đã Khóa</span>
+                                    </div>
+                                    <button class="door-unlock-btn" id="btn_CUA_2_ON">
+                                        <i class="fas fa-lock-open"></i>
+                                        <span>Mở Cửa</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-analytics.js"></script>
+
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDUYbFI63SZmYV9SAyj_MCZcduuisIqxxc",
+            authDomain: "minhnode-1eacf.firebaseapp.com",
+            databaseURL: "https://minhnode-1eacf-default-rtdb.firebaseio.com",
+            projectId: "minhnode-1eacf",
+            storageBucket: "minhnode-1eacf.firebasestorage.app",
+            messagingSenderId: "1007786576866",
+            appId: "1:1007786576866:web:0810872495a6184ae747bb",
+            measurementId: "G-YF59ZNWLKC"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Clock
+        function dongho() {
+            var time = new Date();
+            var gio = time.getHours();
+            var phut = time.getMinutes();
+            var giay = time.getSeconds();
+            if (gio < 10) gio = "0" + gio;
+            if (phut < 10) phut = "0" + phut;
+            if (giay < 10) giay = "0" + giay;
+            document.getElementById("time").innerHTML = gio + ":" + phut + ":" + giay;
+            
+            const day = String(time.getDate()).padStart(2, '0');
+            const month = String(time.getMonth() + 1).padStart(2, '0');
+            const year = time.getFullYear();
+            document.getElementById("currentDateDisplay").innerText = `${day}/${month}/${year}`;
+            
+            setTimeout(dongho, 1000);
+        }
+        dongho();
+
+        // Get Firebase Data
+        function getFirebaseData() {
+            const tempRef = firebase.database().ref("nhiethum1/nhiet");
+            const humiRef = firebase.database().ref("nhiethum1/hum");
+            const total = firebase.database().ref("DATA/total");
+            
+            const tempRef_2 = firebase.database().ref("nhiethum2/nhiet");
+            const humiRef_2 = firebase.database().ref("nhiethum2/hum");
+            const total_2 = firebase.database().ref("DATA_2/total");
+
+            tempRef.on("value", (snapshot) => {
+                document.getElementById("nhietdo").innerText = snapshot.val();
+            });
+
+            humiRef.on("value", (snapshot) => {
+                const doam = snapshot.val();
+                document.getElementById("doam").innerText = ((parseInt(doam))==0) ? "Ra" : "Vào";
+            });
+            
+            total.on("value", (snapshot) => {
+                document.getElementById("total").innerText = snapshot.val();
+            });
+            
+            total_2.on("value", (snapshot) => {
+                document.getElementById("total_2").innerText = snapshot.val();
+            });
+            
+            tempRef_2.on("value", (snapshot) => {
+                document.getElementById("nhietdo_2").innerText = snapshot.val();
+            });
+
+            humiRef_2.on("value", (snapshot) => {
+                const doam_2 = snapshot.val();
+                document.getElementById("doam_2").innerText = ((parseInt(doam_2))==0) ? "Ra" : "Vào";
+            });
+        }
+
+        // Device State
+        let state1 = 0, state2 = 0, state3 = 0, state4 = 0;
+
+        // Device 1
+        document.getElementById('btn1').addEventListener('click', () => {
+            state1 = state1 == 0 ? 1 : 0;
+            UpdateImage1();
+            firebase.database().ref("thietbi1").set({device1: state1});
+        });
+
+        function UpdateImage1() {
+            firebase.database().ref("thietbi1/device1").once("value")
+                .then((snapshot) => {
+                    const thietbi1 = snapshot.val();
+                    const statusEl = document.getElementById('device1-status');
+                    const btn = document.getElementById('btn1');
+                    const icon = document.getElementById('lamp1-icon');
+                    
+                    if (thietbi1 === 1) {
+                        statusEl.textContent = 'BẬT';
+                        statusEl.classList.add('active');
+                        btn.classList.add('active');
+                        icon.classList.add('active');
+                    } else {
+                        statusEl.textContent = 'TẮT';
+                        statusEl.classList.remove('active');
+                        btn.classList.remove('active');
+                        icon.classList.remove('active');
+                    }
+                });
+        }
+
+        // Device 2
+        document.getElementById('btn3').addEventListener('click', () => {
+            state2 = state2 == 0 ? 1 : 0;
+            UpdateImage2();
+            firebase.database().ref("thietbi2").set({device2: state2});
+        });
+
+        function UpdateImage2() {
+            firebase.database().ref("thietbi2/device2").once("value")
+                .then((snapshot) => {
+                    const thietbi2 = snapshot.val();
+                    const statusEl = document.getElementById('device2-status');
+                    const btn = document.getElementById('btn3');
+                    const icon = document.getElementById('lamp2-icon');
+                    
+                    if (thietbi2 === 1) {
+                        statusEl.textContent = 'BẬT';
+                        statusEl.classList.add('active');
+                        btn.classList.add('active');
+                        icon.classList.add('active');
+                    } else {
+                        statusEl.textContent = 'TẮT';
+                        statusEl.classList.remove('active');
+                        btn.classList.remove('active');
+                        icon.classList.remove('active');
+                    }
+                });
+        }
+
+        // Device 3
+        document.getElementById('btn5').addEventListener('click', () => {
+            state3 = state3 == 0 ? 1 : 0;
+            UpdateImage3();
+            firebase.database().ref("thietbi3").set({device3: state3});
+        });
+
+        function UpdateImage3() {
+            firebase.database().ref("thietbi3/device3").once("value")
+                .then((snapshot) => {
+                    const thietbi3 = snapshot.val();
+                    const statusEl = document.getElementById('device3-status');
+                    const btn = document.getElementById('btn5');
+                    const icon = document.getElementById('lamp3-icon');
+                    
+                    if (thietbi3 === 1) {
+                        statusEl.textContent = 'BẬT';
+                        statusEl.classList.add('active');
+                        btn.classList.add('active');
+                        icon.classList.add('active');
+                    } else {
+                        statusEl.textContent = 'TẮT';
+                        statusEl.classList.remove('active');
+                        btn.classList.remove('active');
+                        icon.classList.remove('active');
+                    }
+                });
+        }
+
+        // Device 4
+        document.getElementById('btn7').addEventListener('click', () => {
+            state4 = state4 == 0 ? 1 : 0;
+            UpdateImage4();
+            firebase.database().ref("thietbi4").set({device4: state4});
+        });
+
+        function UpdateImage4() {
+            firebase.database().ref("thietbi4/device4").once("value")
+                .then((snapshot) => {
+                    const thietbi4 = snapshot.val();
+                    const statusEl = document.getElementById('device4-status');
+                    const btn = document.getElementById('btn7');
+                    const icon = document.getElementById('lamp4-icon');
+                    
+                    if (thietbi4 === 1) {
+                        statusEl.textContent = 'BẬT';
+                        statusEl.classList.add('active');
+                        btn.classList.add('active');
+                        icon.classList.add('active');
+                    } else {
+                        statusEl.textContent = 'TẮT';
+                        statusEl.classList.remove('active');
+                        btn.classList.remove('active');
+                        icon.classList.remove('active');
+                    }
+                });
+        }
+
+        // Door 1
+        document.getElementById('btn_CUA_1_ON').addEventListener('click', () => {
+            const doorIcon = document.getElementById('door1-icon');
+            const doorVisual = document.getElementById('door1-visual');
+            const doorStatus = document.getElementById('door1-status');
+            
+            doorIcon.className = 'fas fa-lock-open door-icon unlocked';
+            doorVisual.classList.add('unlocked');
+            doorStatus.innerHTML = '<i class="fas fa-lock-open"></i><span>Đang Mở</span>';
+            
+            firebase.database().ref("CUA_1").set({device1: 1});
+            
+            setTimeout(() => {
+                doorIcon.className = 'fas fa-lock door-icon';
+                doorVisual.classList.remove('unlocked');
+                doorStatus.innerHTML = '<i class="fas fa-lock"></i><span>Đã Khóa</span>';
+                firebase.database().ref("CUA_1").set({device1: 0});
+            }, 10000);
+        });
+
+        function UpdateImage5() {
+            firebase.database().ref("CUA_1/device1").once("value")
+                .then((snapshot) => {
+                    const thietbi5 = snapshot.val();
+                    const doorIcon = document.getElementById('door1-icon');
+                    const doorVisual = document.getElementById('door1-visual');
+                    const doorStatus = document.getElementById('door1-status');
+                    
+                    if (thietbi5 === 1) {
+                        doorIcon.className = 'fas fa-lock-open door-icon unlocked';
+                        doorVisual.classList.add('unlocked');
+                        doorStatus.innerHTML = '<i class="fas fa-lock-open"></i><span>Đang Mở</span>';
+                    } else {
+                        doorIcon.className = 'fas fa-lock door-icon';
+                        doorVisual.classList.remove('unlocked');
+                        doorStatus.innerHTML = '<i class="fas fa-lock"></i><span>Đã Khóa</span>';
+                    }
+                });
+        }
+
+        // Door 2
+        document.getElementById('btn_CUA_2_ON').addEventListener('click', () => {
+            const doorIcon = document.getElementById('door2-icon');
+            const doorVisual = document.getElementById('door2-visual');
+            const doorStatus = document.getElementById('door2-status');
+            
+            doorIcon.className = 'fas fa-lock-open door-icon unlocked';
+            doorVisual.classList.add('unlocked');
+            doorStatus.innerHTML = '<i class="fas fa-lock-open"></i><span>Đang Mở</span>';
+            
+            firebase.database().ref("CUA_2").set({device1: 1});
+            
+            setTimeout(() => {
+                doorIcon.className = 'fas fa-lock door-icon';
+                doorVisual.classList.remove('unlocked');
+                doorStatus.innerHTML = '<i class="fas fa-lock"></i><span>Đã Khóa</span>';
+                firebase.database().ref("CUA_2").set({device1: 0});
+            }, 10000);
+        });
+
+        function UpdateImage6() {
+            firebase.database().ref("CUA_2/device1").once("value")
+                .then((snapshot) => {
+                    const thietbi6 = snapshot.val();
+                    const doorIcon = document.getElementById('door2-icon');
+                    const doorVisual = document.getElementById('door2-visual');
+                    const doorStatus = document.getElementById('door2-status');
+                    
+                    if (thietbi6 === 1) {
+                        doorIcon.className = 'fas fa-lock-open door-icon unlocked';
+                        doorVisual.classList.add('unlocked');
+                        doorStatus.innerHTML = '<i class="fas fa-lock-open"></i><span>Đang Mở</span>';
+                    } else {
+                        doorIcon.className = 'fas fa-lock door-icon';
+                        doorVisual.classList.remove('unlocked');
+                        doorStatus.innerHTML = '<i class="fas fa-lock"></i><span>Đã Khóa</span>';
+                    }
+                });
+        }
+
+        // Sidebar Toggle
+        document.getElementById('collapseToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('collapsed');
+        });
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('active');
+        });
+
+        // Update intervals
+        setInterval(UpdateImage1, 4000);
+        setInterval(UpdateImage2, 4000);
+        setInterval(UpdateImage3, 4000);
+        setInterval(UpdateImage4, 4000);
+        setInterval(UpdateImage5, 4000);
+        setInterval(UpdateImage6, 4000);
+
+        // Init
+        getFirebaseData();
+    </script>
+</body>
+</html>

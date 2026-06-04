@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Vân Tay - UTE DORM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="img/MainLogo7.png" alt="UTE Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">UTE</span>
+                        <span class="logo-sub">DORM</span>
+                    </div>
+                </div>
+                <button class="collapse-toggle" id="collapseToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="page1.html" class="nav-item">
+                    <i class="fas fa-database"></i>
+                    <span>Dữ Liệu</span>
+                </a>
+                <a href="page2.html" class="nav-item active">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Vân Tay</span>
+                </a>
+            </nav>
+            
+             <!-- Contact Info -->
+            <div class="sidebar-contact">
+                <div class="contact-header">
+                    <i class="fas fa-address-card"></i>
+                    <span>Liên Hệ Hỗ Trợ</span>
+                </div>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@utedorm.vn</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>0123-456-789</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>UTE, TP.HCM</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Quản lý</div>
+                        <div class="user-status">
+                            <span class="status-dot"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="header-title">QUẢN LÝ VÂN TAY</h1>
+                    <p class="header-subtitle">Hệ thống xác thực và bảo mật nâng cao</p>
+                </div>
+                <div class="header-right">
+                    <div class="datetime">
+                        <div class="time" id="time">00:00:00</div>
+                        <div class="date" id="currentDateDisplay">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="page-header">
+                    <h2 class="page-title">
+                        <i class="fas fa-fingerprint"></i>
+                        <span>Quản Lý Vân Tay</span>
+                    </h2>
+                    
+                    <!-- Area Switch Buttons -->
+                    <div class="area-switch">
+                        <button class="area-switch-btn active" id="switchArea1" data-area="area1">
+                            <i class="fas fa-building"></i>
+                            <span>Khu Xưởng A</span>
+                        </button>
+                        <button class="area-switch-btn" id="switchArea2" data-area="area2">
+                            <i class="fas fa-building"></i>
+                            <span>Khu Xưởng B</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fingerprint Sections -->
+                <div class="fingerprint-sections">
+                    <!-- Khu Trọ 1 -->
+                    <div class="fingerprint-section active" id="area1">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-home"></i>
+                                <span>Khu Xưởng A</span>
+                            </h3>
+                        </div>
+                        
+                        <div class="fingerprint-control">
+                            <div class="input-group">
+                                <label for="inputNumber1">Mã ID Vân Tay</label>
+                                <input 
+                                    type="text" 
+                                    id="inputNumber1" 
+                                    class="input-field" 
+                                    placeholder="Nhập mã ID hoặc chọn từ lưới"
+                                    readonly
+                                >
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-success" id="btn13">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Thêm</span>
+                                </button>
+                                <button class="btn btn-danger" id="btn14">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Xóa</span>
+                                </button>
+                            </div>
+
+                            <div class="grid-wrapper">
+                                <div class="grid-header">
+                                    <span>Chọn ID từ lưới (1-128)</span>
+                                </div>
+                                <div class="id-grid" id="buttonGrid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khu Trọ 2 -->
+                    <div class="fingerprint-section" id="area2">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-home"></i>
+                                <span>Khu Xưởng B</span>
+                            </h3>
+                        </div>
+                        
+                        <div class="fingerprint-control">
+                            <div class="input-group">
+                                <label for="inputNumber2">Mã ID Vân Tay</label>
+                                <input 
+                                    type="text" 
+                                    id="inputNumber2" 
+                                    class="input-field" 
+                                    placeholder="Nhập mã ID hoặc chọn từ lưới"
+                                    
+                                >
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-success" id="btn15">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Thêm</span>
+                                </button>
+                                <button class="btn btn-danger" id="btn16">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Xóa</span>
+                                </button>
+                            </div>
+
+                            <div class="grid-wrapper">
+                                <div class="grid-header">
+                                    <span>Chọn ID từ lưới (1-128)</span>
+                                </div>
+                                <div class="id-grid" id="buttonGrid2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.10/firebase-analytics.js"></script>
+
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDUYbFI63SZmYV9SAyj_MCZcduuisIqxxc",
+            authDomain: "minhnode-1eacf.firebaseapp.com",
+            databaseURL: "https://minhnode-1eacf-default-rtdb.firebaseio.com",
+            projectId: "minhnode-1eacf",
+            storageBucket: "minhnode-1eacf.firebasestorage.app",
+            messagingSenderId: "1007786576866",
+            appId: "1:1007786576866:web:0810872495a6184ae747bb",
+            measurementId: "G-YF59ZNWLKC"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Clock
+        function dongho() {
+            var time = new Date();
+            var gio = time.getHours();
+            var phut = time.getMinutes();
+            var giay = time.getSeconds();
+            if (gio < 10) gio = "0" + gio;
+            if (phut < 10) phut = "0" + phut;
+            if (giay < 10) giay = "0" + giay;
+            document.getElementById("time").innerHTML = gio + ":" + phut + ":" + giay;
+            
+            const day = String(time.getDate()).padStart(2, '0');
+            const month = String(time.getMonth() + 1).padStart(2, '0');
+            const year = time.getFullYear();
+            document.getElementById("currentDateDisplay").innerText = `${day}/${month}/${year}`;
+            
+            setTimeout(dongho, 1000);
+        }
+        dongho();
+
+        // Sidebar Toggle
+        document.getElementById('collapseToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('collapsed');
+        });
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('active');
+        });
+
+        // Area Switch Functionality
+        const switchBtns = document.querySelectorAll('.area-switch-btn');
+        const areas = document.querySelectorAll('.fingerprint-section');
+
+        switchBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all buttons
+                switchBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked button
+                btn.classList.add('active');
+                
+                // Get target area
+                const targetArea = btn.dataset.area;
+                
+                // Hide all areas
+                areas.forEach(area => area.classList.remove('active'));
+                // Show target area
+                document.getElementById(targetArea).classList.add('active');
+            });
+        });
+
+        // Button Grid Functions
+
+// ===== DANH SÁCH ID ĐÃ DUYỆT =====
+let DUYET_1 = [];
+let CHUA_DUYET_1 = [];
+let DUYET_2 = [];
+let CHUA_DUYET_2 = [];
+
+fetch("DATA.json?t=" + Date.now())
+    .then(res => res.json())
+    .then(data => {
+
+        DUYET_1 = [];
+        CHUA_DUYET_1 = [];
+        DUYET_2 = [];
+        CHUA_DUYET_2 = [];
+
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const lastRow = data[data.length - 1];
+
+        // ===== KHU 1 =====
+        if (Array.isArray(lastRow.DUYET_1)) {
+            lastRow.DUYET_1.forEach(id => DUYET_1.push(Number(id)));
+        }
+
+        if (Array.isArray(lastRow.CHUA_DUYET_1)) {
+            lastRow.CHUA_DUYET_1.forEach(id => CHUA_DUYET_1.push(Number(id)));
+        }
+
+        // ===== KHU 2 =====
+        if (Array.isArray(lastRow.DUYET_2)) {
+            lastRow.DUYET_2.forEach(id => DUYET_2.push(Number(id)));
+        }
+
+        if (Array.isArray(lastRow.CHUA_DUYET_2)) {
+            lastRow.CHUA_DUYET_2.forEach(id => CHUA_DUYET_2.push(Number(id)));
+        }
+
+        updateGridColor();
+    });
+
+
+function updateGridColor() {
+
+    // ===== KHU 1 =====
+    const grid1 = document.getElementById("buttonGrid");
+    if (grid1) {
+        grid1.querySelectorAll(".id-btn").forEach(btn => {
+            const id = Number(btn.innerText);
+
+            btn.classList.remove("duyet", "chua-duyet");
+
+            if (DUYET_1.includes(id)) {
+                btn.classList.add("duyet");
+            } 
+            else if (CHUA_DUYET_1.includes(id)) {
+                btn.classList.add("chua-duyet");
+            }
+        });
+    }
+
+    // ===== KHU 2 =====
+    const grid2 = document.getElementById("buttonGrid2");
+    if (grid2) {
+        grid2.querySelectorAll(".id-btn").forEach(btn => {
+            const id = Number(btn.innerText);
+
+            btn.classList.remove("duyet", "chua-duyet");
+
+            if (DUYET_2.includes(id)) {
+                btn.classList.add("duyet");
+            } 
+            else if (CHUA_DUYET_2.includes(id)) {
+                btn.classList.add("chua-duyet");
+            }
+        });
+    }
+}
+
+
+
+
+
+
+
+        function createButtonGrid(buttonGridId, inputId, storageKey) {
+            const buttonGrid = document.getElementById(buttonGridId);
+            const inputBox = document.getElementById(inputId);
+            let selectedValues = [];
+
+            const saved = localStorage.getItem(storageKey);
+            if (saved) {
+                selectedValues = JSON.parse(saved);
+            }
+
+            for (let i = 1; i <= 128; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = i;
+                btn.className = "id-btn";
+
+                if (selectedValues.includes(i.toString())) {
+                    btn.classList.add("active");
+                }
+
+                btn.addEventListener("click", () => {
+                    const value = btn.textContent;
+
+                    if (btn.classList.contains("active")) {
+                        btn.classList.remove("active");
+                        selectedValues = selectedValues.filter(v => v !== value);
+                    } else {
+                        btn.classList.add("active");
+                        selectedValues.push(value);
+                    }
+
+                    inputBox.value = value;
+                    localStorage.setItem(storageKey, JSON.stringify(selectedValues));
+                });
+
+                buttonGrid.appendChild(btn);
+                // Khi nhập tay vào input -> làm sáng nút tương ứng (không xoá nút cũ)
+inputBox.addEventListener("input", () => {
+    const value = inputBox.value.trim();
+    const buttons = buttonGrid.querySelectorAll(".id-btn");
+
+    buttons.forEach(btn => {
+        if (btn.textContent === value) {
+            btn.classList.add("active");
+
+            if (!selectedValues.includes(value)) {
+                selectedValues.push(value);
+                localStorage.setItem(storageKey, JSON.stringify(selectedValues));
+            }
+        }
+    });
+});
+
+            }
+
+            if (selectedValues.length > 0) {
+                inputBox.value = selectedValues[selectedValues.length - 1];
+            }
+        }
+
+        // Initialize Grids
+        createButtonGrid("buttonGrid", "inputNumber1", "selectedButtons1");
+        createButtonGrid("buttonGrid2", "inputNumber2", "selectedButtons2");
+
+        // Add/Delete Functions for Area 1
+        document.getElementById("btn13").addEventListener("click", function () {
+            const ID1 = Number(document.getElementById("inputNumber1").value);
+            
+            if(ID1 > 0) {
+                firebase.database().ref("/FINGER_DATA").update({
+                    ID1: ID1,
+                    check1: 1
+                });
+                alert(`Đã gửi lệnh thêm vân tay ID: ${ID1} cho Khu Trọ 1`);
+            } else {
+                alert("Vui lòng chọn ID từ lưới");
+            }
+        });
+
+document.getElementById("btn14").addEventListener("click", function () {
+    const ID1 = Number(document.getElementById("inputNumber1").value);
+
+    if (ID1 > 0) {
+
+        const confirmDelete = confirm(`Bạn có chắc muốn XÓA vân tay ID: ${ID1} ở Khu Trọ 1?`);
+
+        if (!confirmDelete) return;
+
+        firebase.database().ref("/FINGER_DATA").update({
+            ID1: ID1,
+            check1: 0
+        });
+
+        alert(`Đã gửi lệnh xóa vân tay ID: ${ID1} cho Khu Xưởng A`);
+
+    } else {
+        alert("Vui lòng chọn ID từ lưới");
+    }
+});
+
+
+        // Add/Delete Functions for Area 2
+        document.getElementById("btn15").addEventListener("click", function () {
+            const ID2 = Number(document.getElementById("inputNumber2").value);
+            
+            if(ID2 > 0) {
+                firebase.database().ref("/FINGER_DATA").update({
+                    ID2: ID2,
+                    check2: 1
+                });
+                alert(`Đã gửi lệnh thêm vân tay ID: ${ID2} cho Khu Xưởng A`);
+            } else {
+                alert("Vui lòng chọn ID từ lưới");
+            }
+        });
+
+document.getElementById("btn16").addEventListener("click", function () {
+    const ID2 = Number(document.getElementById("inputNumber2").value);
+
+    if (ID2 > 0) {
+
+        const confirmDelete = confirm(`Bạn có chắc muốn XÓA vân tay ID: ${ID2} ở Khu Xưởng B?`);
+
+        if (!confirmDelete) return;
+
+        firebase.database().ref("/FINGER_DATA").update({
+            ID2: ID2,
+            check2: 0
+        });
+
+        alert(`Đã gửi lệnh xóa vân tay ID: ${ID2} cho Khu Xưởng B`);
+
+    } else {
+        alert("Vui lòng chọn ID từ lưới");
+    }
+});
+
+    </script>
+</body>
+</html>

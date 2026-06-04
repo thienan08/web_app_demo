@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dữ liệu JSON</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    table {
+      width: 50%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      text-align: left;
+    }
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+    }
+    th {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h2>Dữ liệu JSON</h2>
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>DATA</th>
+        <th>TIME</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    fetch('DATA.json')  // Chạy trên Live Server
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector('#dataTable tbody');
+        tbody.innerHTML = ''; // Xóa dữ liệu cũ
+
+        data.forEach(item => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${item.data}</td>
+            <td>${item.timestamp}</td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        console.log('✅ Dữ liệu JSON:', data);
+      })
+      .catch(err => console.error('❌ Lỗi đọc JSON:', err));
+  </script>
+</body>
+</html>

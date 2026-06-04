@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dữ Liệu - UTE DORM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Thư viện chụp PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img src="img/MainLogo7.png" alt="UTE Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">UTE</span>
+                        <span class="logo-sub">DORM</span>
+                    </div>
+                </div>
+                <button class="collapse-toggle" id="collapseToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="page1.html" class="nav-item active">
+                    <i class="fas fa-database"></i>
+                    <span>Dữ Liệu</span>
+                </a>
+                <a href="page2.html" class="nav-item">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Vân Tay</span>
+                </a>
+            
+            <!-- Contact Info -->
+            <div class="sidebar-contact">
+                <div class="contact-header">
+                    <i class="fas fa-address-card"></i>
+                    <span>Liên Hệ Hỗ Trợ</span>
+                </div>
+ <div class="contact-items">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@utedorm.vn</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>0123-456-789</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>UTE, TP.HCM</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Quản lý</div>
+                        <div class="user-status">
+                            <span class="status-dot"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="header-title">DỮ LIỆU HỆ THỐNG</h1>
+                    <p class="header-subtitle">Theo dõi và phân tích dữ liệu hoạt động</p>
+                </div>
+                <div class="header-right">
+                    <div class="datetime">
+                        <div class="time" id="time">00:00:00</div>
+                        <div class="date" id="currentDateDisplay">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="page-header">
+                    <h2 class="page-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Bảng Thu Thập Dữ Liệu</span>
+                    </h2>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary" id="downloadPDF">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Xuất PDF</span>
+                        </button>
+                        <button class="btn btn-primary" id="REFRESH_DATA">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Làm Mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="captureArea">
+                    <!-- Data Tables -->
+                    <div class="data-tables">
+                        <!-- Xóm Trọ 1 -->
+                        <div class="table-section">
+                            <div class="table-header">
+                                <h3 class="table-title">
+                                    <i class="fas fa-home"></i>
+                                    <span>XKhu Xưởng A</span>
+                                </h3>
+                                <div class="table-badge">
+                                    <i class="fas fa-users"></i>
+                                    <span>Tổng: <strong id="total1Display">0</strong> phòng</span>
+                                </div>
+                            </div>
+                            
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>ID1</th>
+                                            <th>IN/OUT 1</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table1">
+                                        <tr class="empty-row">
+                                            <td colspan="3">
+                                                <div class="empty-state">
+                                                    <i class="fas fa-inbox"></i>
+                                                    <p>Chưa có dữ liệu</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Xóm Trọ 2 -->
+                        <div class="table-section">
+                            <div class="table-header">
+                                <h3 class="table-title">
+                                    <i class="fas fa-home"></i>
+                                    <span>Khu Xưởng B</span>
+                                </h3>
+                                <div class="table-badge">
+                                    <i class="fas fa-users"></i>
+                                    <span>Tổng: <strong id="total2Display">0</strong> phòng</span>
+                                </div>
+                            </div>
+                            
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>ID2</th>
+                                            <th>IN/OUT 2</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table2">
+                                        <tr class="empty-row">
+                                            <td colspan="3">
+                                                <div class="empty-state">
+                                                    <i class="fas fa-inbox"></i>
+                                                    <p>Chưa có dữ liệu</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Clock
+        function dongho() {
+            var time = new Date();
+            var gio = time.getHours();
+            var phut = time.getMinutes();
+            var giay = time.getSeconds();
+            if (gio < 10) gio = "0" + gio;
+            if (phut < 10) phut = "0" + phut;
+            if (giay < 10) giay = "0" + giay;
+            document.getElementById("time").innerHTML = gio + ":" + phut + ":" + giay;
+            
+            const day = String(time.getDate()).padStart(2, '0');
+            const month = String(time.getMonth() + 1).padStart(2, '0');
+            const year = time.getFullYear();
+            document.getElementById("currentDateDisplay").innerText = `${day}/${month}/${year}`;
+            
+            setTimeout(dongho, 1000);
+        }
+        dongho();
+
+        // Sidebar Toggle
+        document.getElementById('collapseToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('collapsed');
+        });
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('mainSidebar').classList.toggle('active');
+        });
+
+        // PDF Export
+        document.getElementById("downloadPDF").addEventListener("click", generatePDF);
+
+        let dataList1 = [];
+        let dataList2 = [];
+
+        function generatePDF() {
+            const capture = document.getElementById("captureArea");
+
+            html2canvas(capture, { scale: 2 }).then(canvas => {
+                const imgData = canvas.toDataURL("image/png");
+
+                const pdf = new jspdf.jsPDF("p", "mm", "a4");
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+
+                const imgWidth = pageWidth;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft > 0) {
+                    pdf.addPage();
+                    position = heightLeft - imgHeight;
+                    pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save("DATA.pdf");
+            });
+        }
+
+        // Refresh Data
+        document.getElementById('REFRESH_DATA').addEventListener('click', () => {
+            // Reset index để load lại từ đầu
+            lastIndex = 0;
+            lastStatus1 = {};
+            lastStatus2 = {};
+            dataList1 = [];
+            dataList2 = [];
+            
+            // Render lại bảng trống
+            renderTable1();
+            renderTable2();
+            
+            // Load lại dữ liệu mới
+            loadData();
+            
+            // Hiển thị thông báo
+            alert('Đã làm mới dữ liệu!');
+        });
+
+        // Load Data
+let lastIndex = 0;
+
+let lastStatus1 = {};
+let lastStatus2 = {};
+function loadData() {
+    fetch('DATA.json?t=' + Date.now())
+        .then(res => res.json())
+        .then(data => {
+
+            if (!Array.isArray(data)) return;
+
+            for (let i = lastIndex; i < data.length; i++) {
+                const row = data[i];
+
+                /* ===== KHU 1 ===== */
+                if (row.ID1 !== undefined && row.Trang_Thai_1 !== undefined) {
+
+                    if (lastStatus1[row.ID1] === undefined) {
+                        lastStatus1[row.ID1] = row.Trang_Thai_1;
+                        addRow1(row.ID1, row.Trang_Thai_1, row.timestamp);
+                    }
+                    else if (lastStatus1[row.ID1] !== row.Trang_Thai_1) {
+                        lastStatus1[row.ID1] = row.Trang_Thai_1;
+                        addRow1(row.ID1, row.Trang_Thai_1, row.timestamp);
+                    }
+                }
+
+                /* ===== KHU 2 ===== */
+                if (row.ID2 !== undefined && row.Trang_Thai_2 !== undefined) {
+
+                    if (lastStatus2[row.ID2] === undefined) {
+                        lastStatus2[row.ID2] = row.Trang_Thai_2;
+                        addRow2(row.ID2, row.Trang_Thai_2, row.timestamp);
+                    }
+                    else if (lastStatus2[row.ID2] !== row.Trang_Thai_2) {
+                        lastStatus2[row.ID2] = row.Trang_Thai_2;
+                        addRow2(row.ID2, row.Trang_Thai_2, row.timestamp);
+                    }
+                }
+
+                /* ===== TOTAL ===== */
+                if (row.TOTAL_1 !== undefined)
+                    document.getElementById("total1Display").innerText = row.TOTAL_1;
+
+                if (row.TOTAL_2 !== undefined)
+                    document.getElementById("total2Display").innerText = row.TOTAL_2;
+            }
+
+            // 🔒 ĐÁNH DẤU: ĐÃ XỬ LÝ TỚI CUỐI FILE
+            lastIndex = data.length;
+
+        })
+        .catch(err => console.error("Lỗi đọc JSON:", err));
+}
+
+
+
+        // Add Row 1
+        function addRow1(id, status, timestamp) {
+            const statusText = status === 0 ? "OUT" : "IN";
+            const statusClass = status === 0 ? "status-out" : "status-in";
+            dataList1.push({ id, status: statusText, statusClass, timestamp });
+            if (dataList1.length > 20) dataList1.shift();
+            renderTable1();
+        }
+
+        // Add Row 2
+        function addRow2(id, status, timestamp) {
+            const statusText = status === 0 ? "OUT" : "IN";
+            const statusClass = status === 0 ? "status-out" : "status-in";
+            dataList2.push({ id, status: statusText, statusClass, timestamp });
+            if (dataList2.length > 20) dataList2.shift();
+            renderTable2();
+        }
+
+        // Render Table 1
+        function renderTable1() {
+            const tbody = document.getElementById("table1");
+            if (dataList1.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-row">
+                        <td colspan="3">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>Chưa có dữ liệu</p>
+                            </div>
+                        </td>
+                    </tr>`;
+            } else {
+                tbody.innerHTML = dataList1.map(r => `
+                    <tr>
+                        <td>${r.timestamp}</td>
+                        <td>${r.id}</td>
+                        <td><span class="status-badge-cell ${r.statusClass}">${r.status}</span></td>
+                    </tr>
+                `).join("");
+            }
+        }
+
+        // Render Table 2
+        function renderTable2() {
+            const tbody = document.getElementById("table2");
+            if (dataList2.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-row">
+                        <td colspan="3">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>Chưa có dữ liệu</p>
+                            </div>
+                        </td>
+                    </tr>`;
+            } else {
+                tbody.innerHTML = dataList2.map(r => `
+                    <tr>
+                        <td>${r.timestamp}</td>
+                        <td>${r.id}</td>
+                        <td><span class="status-badge-cell ${r.statusClass}">${r.status}</span></td>
+                    </tr>
+                `).join("");
+            }
+        }
+
+        // Auto Load Every 3 Seconds
+        loadData();
+        setInterval(loadData, 3000);
+    </script>
+</body>
+</html>

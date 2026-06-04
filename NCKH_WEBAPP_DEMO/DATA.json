@@ -1,0 +1,407 @@
+[
+    {
+        "timestamp": "2026-02-14 22:27:05",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 2,
+        "CHECK_1": 3,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:27:41",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [
+            1
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:27:52",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 3,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [
+            1
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:03",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [
+            1
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:12",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            1
+        ],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:26",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 0,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            1
+        ],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:32",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 5,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:37",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [
+            1
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-14 22:28:49",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 1,
+        "CHECK_1": 3,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [],
+        "CHUA_DUYET_1": [
+            1
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:00:24",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 3,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3
+        ],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:00:39",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:00:48",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3
+        ],
+        "CHUA_DUYET_1": [
+            7
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:06:18",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 5,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3
+        ],
+        "CHUA_DUYET_1": [
+            7,
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:06:23",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3
+        ],
+        "CHUA_DUYET_1": [
+            7,
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:06:26",
+        "ID1": 1,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:08:57",
+        "ID1": 3,
+        "Trang_Thai_1": 0,
+        "ID2": 3,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:09:03",
+        "ID1": 3,
+        "Trang_Thai_1": 0,
+        "ID2": 1,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:09:09",
+        "ID1": 4,
+        "Trang_Thai_1": 0,
+        "ID2": 1,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 7,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:10:06",
+        "ID1": 4,
+        "Trang_Thai_1": 0,
+        "ID2": 1,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 29,
+        "CHECK_1": 1,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7
+        ],
+        "CHUA_DUYET_1": [
+            5,
+            29
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    },
+    {
+        "timestamp": "2026-02-15 11:10:09",
+        "ID1": 4,
+        "Trang_Thai_1": 0,
+        "ID2": 1,
+        "Trang_Thai_2": 1,
+        "TOTAL_1": 0,
+        "TOTAL_2": 2,
+        "ID_1": 29,
+        "CHECK_1": 4,
+        "ID_2": 31,
+        "CHECK_2": 5,
+        "DUYET_1": [
+            3,
+            7,
+            29
+        ],
+        "CHUA_DUYET_1": [
+            5
+        ],
+        "DUYET_2": [],
+        "CHUA_DUYET_2": []
+    }
+]
